@@ -27,7 +27,9 @@ The tests build a synthetic `export.pdb` in memory, in `internal/pdbtest`. It ho
 The parser has a fuzz target. `go test` runs it on its seed, and this fuzzes it:
 
 ```sh
-go test -fuzz=FuzzParse ./pdb
+go test -fuzz=FuzzParse -fuzzminimizetime=0 ./pdb
 ```
+
+Keep `-fuzzminimizetime=0`. Without it, Go spends up to 60 seconds shrinking each new input it finds, and a short run does little else. With it, Go does not shrink a failing input either, and saves it as found.
 
 The test in `internal/doclinks` checks every Markdown file in the repo. It fails on a relative link whose target file or directory does not exist. It does not check a `#fragment` or an external URL.

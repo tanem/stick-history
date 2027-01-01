@@ -33,7 +33,7 @@ Expect two numbered lines, the second with an empty artist and `�` for the new
 
 ## Evidence for the PR
 - **`main.go`**: the `go test ./...` result, and the command and its real output before and after the change. No test covers the real mount paths, so if you change those, say that a person has to check with a stick.
-- **`pdb/`**: the same, and a run of the fuzz command in `CONTRIBUTING.md` with `-fuzztime=30s` added so that it stops.
+- **`pdb/`**: the same, and a run of the fuzz command in `CONTRIBUTING.md` with `-fuzztime=30s` added so that it stops. Check that `execs` rises on every line except the last, which repeats the count. A run that stalls still passes.
 - **A bug fix**: also a test that fails without the fix, and the failure it gave.
 - **`scripts/`**: the result of `scripts/build.sh 0.0.0-test` and `scripts/formula.sh 0.0.0-test dist`, and what `--version` prints from the archive for your machine, if there is one. The `build` job in CI checks the rest.
 - **Tests, `internal/` or docs only**: the `go test ./...` result, which includes the link check. If you change `internal/pdbtest`, also run the block above, which uses it.
