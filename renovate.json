@@ -1,24 +1,12 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
-    "config:recommended",
-    "helpers:pinGitHubActionDigests",
+    "github>tanem/renovate-config",
     "customManagers:githubActionsVersions",
-    ":semanticCommitsDisabled"
+    ":semanticCommitsDisabled",
+    ":label(internal)"
   ],
-  "minimumReleaseAge": "3 days",
-  "labels": ["internal"],
-  "vulnerabilityAlerts": {
-    "enabled": true
-  },
-  "osvVulnerabilityAlerts": true,
-  "dependencyDashboardOSVVulnerabilitySummary": "all",
   "packageRules": [
-    {
-      "description": "Digest, minor and patch updates merge once CI passes. Major updates wait for review.",
-      "matchUpdateTypes": ["digest", "minor", "patch"],
-      "automerge": true
-    },
     {
       "description": "GitHub Actions updates go into one pull request a month.",
       "matchManagers": ["github-actions"],
