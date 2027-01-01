@@ -29,11 +29,11 @@ dist/USB/stick-history --volume dist/USB
 dist/USB/stick-history --volume dist/USB --list
 dist/USB/stick-history --volume dist/USB --history 2; echo "exit $?"
 ```
-Expect two numbered lines, the second with an empty artist and `�` for the newline. Then `HISTORY 001` with 2 tracks and a note that 1 of 2 Histories is empty, then `HISTORY 002 is empty` and `exit 1`. Change the rows to show the case you are working on, and compare the output with `docs/cli.md`. Run `rm -r dist/USB` when you are done.
+Expect two numbered lines, the second with an empty artist and `�` for the newline. Then `HISTORY 001` with 2 tracks and a note that 1 of 2 Histories is empty, then `HISTORY 002 is empty` and `exit 1`. Change the rows to show the case you are working on, and compare the output with `docs/cli.md`. Run `rm -r dist/USB` before any other check, because `gofmt -l .` lists the program while it is there.
 
 ## Evidence for the PR
 - **`main.go`**: the `go test ./...` result, and the command and its real output before and after the change. No test covers the real mount paths, so if you change those, say that a person has to check with a stick.
 - **`pdb/`**: the same, and a run of the fuzz command in `CONTRIBUTING.md` with `-fuzztime=30s` added so that it stops.
 - **A bug fix**: also a test that fails without the fix, and the failure it gave.
-- **`scripts/`**: the result of `scripts/build.sh 0.0.0-test` and `scripts/formula.sh 0.0.0-test dist`, and what `--version` prints from the archive for your machine. The `build` job in CI checks the rest.
-- **Tests or docs only**: the `go test ./...` result, which includes the link check.
+- **`scripts/`**: the result of `scripts/build.sh 0.0.0-test` and `scripts/formula.sh 0.0.0-test dist`, and what `--version` prints from the archive for your machine, if there is one. The `build` job in CI checks the rest.
+- **Tests, `internal/` or docs only**: the `go test ./...` result, which includes the link check. If you change `internal/pdbtest`, also run the block above, which uses it.
