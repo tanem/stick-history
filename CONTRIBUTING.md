@@ -20,6 +20,8 @@ Run the tests:
 go test ./...
 ```
 
+To run the real command against a synthetic stick, and for the evidence a pull request needs, follow [the verify skill](.claude/skills/verify-stick-history/SKILL.md).
+
 The tests build a synthetic `export.pdb` in memory, in `internal/pdbtest`. It holds no track, artist or History from a real collection. `*.pdb` is ignored by git, so a real `export.pdb` is not committed by accident.
 
 The parser has a fuzz target. `go test` runs it on its seed, and this fuzzes it:
