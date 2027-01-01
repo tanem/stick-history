@@ -426,7 +426,7 @@ func TestNoPanic(t *testing.T) {
 }
 
 // FuzzParse checks that Parse returns either an Export or an error for any
-// input. go test runs it on the seed; go test -fuzz=FuzzParse ./pdb fuzzes.
+// input. go test runs it on the seed; CONTRIBUTING.md has the command to fuzz.
 func FuzzParse(f *testing.F) {
 	f.Add(fixture())
 	f.Fuzz(func(t *testing.T, data []byte) {
